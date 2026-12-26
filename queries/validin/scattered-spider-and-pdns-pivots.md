@@ -29,3 +29,20 @@ Curated, repeatable multi-hop **Validin** workflows extracted from author-driven
    - Pivot from the resolved IP (`104.237.252[.]28`) to co-hosted recent domains -> run Validin **Lookalike Domains** on brand-impersonating hits (`lcloud.com[.]de`).
    - For DDNS-heavy clusters (`194.147.140[.]138`), expand to the enclosing `/24` CIDR (`194.147.140.0/24`) and filter results to dynamic DNS roots (`duckdns.org`, `ddns.net`).
 3. **Validation:** Check newly surfaced recent DDNS hostnames against VirusTotal communicating files to confirm active RAT/stealer C2 usage (e.g., Remcos `elastolut.duckdns[.]org`).
+
+---
+
+## Recipe 3: Russian Espionage Multi-Hop Infrastructure Attribution (Kenneth Kinion, Aug 2026)
+
+**Reference:** [Inhospitable: Tracking Russian Cyber Espionage Infrastructure](https://www.validin.com/blog/inhospitable_russian_cyber_espionage_clusters/)
+
+1. **Seed & WHOIS Personas (UNC6293):**
+   - Query `foreignrelations[.]us` -> retrieve historical WHOIS registrant `given956[@]2200freefonts[.]com`
+   - Pivot on registrant email across Dynadot registrations -> surface `internationalaffairsportal[.]us` and `stateaffairs[.]us`
+2. **Host Response & Structural Pivots:**
+   - Meta tag query: `::"fb:app_id"::"1202896923085736"` -> detect cloned Council on Foreign Relations pages
+   - CSS Class Hash: `6971626bf83b92c4ceef538c8919ca17` -> unmask Cloudflare origin IPs (`151.236.15[.]213`, `185.158.250[.]155`)
+3. **OAuth Lure Fingerprinting (UNC5976):**
+   - Title + Header Hash conjunction: `My Drive - Google Drive` with header hash `e4c0a20a5e50632867cd` -> filter 26 active infrastructure nodes
+   - Favicon MD5 Pivot: `c66f20f2e39eb2f6a0a4cdbe0d955e5f` -> isolate net-new domains (`fileshareapp[.]org`, `sharefolders[.]org`, `formshare[.]cloud`)
+

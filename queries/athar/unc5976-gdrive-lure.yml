@@ -1,0 +1,26 @@
+title: Russian Espionage Google Drive OAuth Phishing Lure (UNC5976)
+target:
+  protocol: http
+detection:
+  selection_title:
+    http.title: 'My Drive - Google Drive'
+  selection_favicon:
+    http.favicon.hash_md5: 'c66f20f2e39eb2f6a0a4cdbe0d955e5f'
+  condition: selection_title and selection_favicon
+identifies:
+  family: unc5976-gdrive-lure
+  category: phishing
+  confidence: high
+references:
+  - https://www.validin.com/blog/inhospitable_russian_cyber_espionage_clusters/
+tests:
+  - name: UNC5976 Google Drive lure page
+    response:
+      http.title: 'My Drive - Google Drive'
+      http.favicon.hash_md5: 'c66f20f2e39eb2f6a0a4cdbe0d955e5f'
+    expect: match
+  - name: Benign Google Drive or unrelated page
+    response:
+      http.title: 'My Drive - Google Drive'
+      http.favicon.hash_md5: 'd41d8cd98f00b204e9800998ecf8427e'
+    expect: no_match

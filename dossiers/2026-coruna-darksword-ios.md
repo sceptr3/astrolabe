@@ -65,3 +65,13 @@ flowchart LR
 
 - **Primary Tactics:** Initial Access (Compromised Website Injection), Execution (Browser-Based Exploit Chain Selection), Exfiltration (Staged Mobile Credential & Wallet Theft).
 - **Core Capabilities:** Client-side OS/UA profiling, dynamic exploit-kit routing, and runtime global configuration exposure.
+
+## Update (2026-12-26)
+
+- **Source:** [Field Intelligence #6: iOS exploit kits delivered by ads, FizzCore's Black Friday and Brand Impersonation campaigns](https://blog.confiant.com/p/field-intelligence-6-ios-exploits-forced-redirects-and-fizzcore-black-friday) — **Confiant Threat Intelligence** (Dec 23, 2026)
+- **Material Developments:**
+  - **Programmatic Malvertising Vector (MoldyRoost):** Confiant documented large-scale programmatic ad delivery of the Coruna and DarkSword exploit chains (alongside newer variant branches termed SilkPath and GhostWave), covering over 480 ad domains across 47+ countries (concentrated in Hong Kong, Japan, and Singapore).
+  - **Zero-Click Off-Screen Delivery:** The attack chain requires zero clicks post-landing; an invisible off-screen iframe (0px wide) profiles the visitor's iOS version, fetches the matching exploit chain, and executes while an 18-second progress bar or fake Cloudflare verification check keeps the victim engaged before 302-redirecting to legitimate decoys (e.g., Agoda).
+  - **Exposed Affiliate Infrastructure:** An operational server (`ab124[.]live`) exposed its source repository with commit messages in Simplified Chinese, detailing an affiliate distribution model where separate payloads are built for distinct sales channels to credit stolen cryptocurrency wallet seed phrases and credentials to specific traffic brokers.
+  - **Network & Delivery IOCs:** Exploit frame host `hg0-q-nuu0fy8vm5a[.]lol`, injector `iyegjb[.]cc`, SDK host `trc006[.]com`, fake verification check `hhtagg[.]cn`, routers `feiyang[.]my` and `zhcnn[.]com`, ad domains `agodahk[.]top`, `airbnbhk[.]top`, `bookinghk[.]top`, `veloris[.]cyou`, `luxurycitadel[.]com`, `realbotxes[.]com`, `81by[.]top`, and `blockstermediacoin[.]live`.
+
