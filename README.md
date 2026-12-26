@@ -1,6 +1,6 @@
 # Astrolabe
 
-> Celestial navigation for threat intelligence: tracking adversary infrastructure, malware internals, and repeatable hunting pivots.
+> Threat Intelligence effort tracking adversary infrastructure, malware internals, and repeatable hunting pivots.
 
 **Astrolabe** is a curated threat intelligence research repository focused on discovering new attack infrastructure, analyzing malware and delivery kits, and abstracting adversary capabilities. It prioritizes independent researchers and author-driven investigations with actionable hunting queries across **Censys (CenQL)**, **VirusTotal (VTI & Livehunt)**, **urlscan.io**, **Validin**, and **Team Cymru Scout**, alongside portable **Athar**-format YAML service fingerprints.
 
