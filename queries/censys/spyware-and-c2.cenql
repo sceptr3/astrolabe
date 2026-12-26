@@ -36,6 +36,15 @@ host.services: (port: (8080 or 8090) and web.endpoints.http.response.title: "Coo
 host.services: (port: 8080 and web.endpoints.http.response.body_hash_sha256: "4210a5d138b66df95aafbc7cb71122dec6c5cee5c2b95d872b1421390f474a6e")
 host.services: (port: 8089 and web.endpoints.http.response.body_hash_sha256: "9601f4ef900cb4fe5d50ef385d48befdba4923f0f4c8739661bdc5b549ab834c")
 
+# --- [2026 CenQL] MCH Control Platform & Caishen iOS Exploit Infrastructure (Censys ARC) ---
+web.endpoints.http.html_title="MCH 管控平台"
+web.endpoints.http.html_title="财神iOS漏洞后台"
+web.endpoints.http.html_title="能量租赁 – 24小时无人值守极速到账"
+host.services.cert.fingerprint_sha256: "5698e9c039ab875e195b0b39ed57b9c10d200b341ab98f6bc489407cf03f8eca"
+host.services.cert.fingerprint_sha256: "2feaff817ad1214f0de69b6b25595e2a92320c77325eecdeed0ad87a675e71a7"
+web.endpoints.http.body: "patch_domains" or web.endpoints.http.body: "引流配置"
+web.endpoints.http.body: "02111110"
+(host.services.port: 8080 and web.endpoints.http.html_title="MCH 管控平台") or (host.services.port: 8081 and web.endpoints.http.html_title="财神iOS漏洞后台")
 
 
 # ==============================================================================

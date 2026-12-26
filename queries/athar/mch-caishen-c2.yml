@@ -1,0 +1,37 @@
+title: MCH Control Platform and Caishen iOS Exploit Backend
+target:
+  protocol: http
+detection:
+  selection_mch:
+    http.title|contains:
+      - 'MCH 管控平台'
+  selection_caishen:
+    http.title|contains:
+      - '财神iOS漏洞后台'
+  selection_energy:
+    http.title|contains:
+      - '能量租赁 – 24小时无人值守极速到账'
+  condition: selection_mch or selection_caishen or selection_energy
+identifies:
+  family: mch-caishen
+  category: c2
+  confidence: high
+references:
+  - https://censys.com/blog/mch-and-caishen-supply-chain-poisoning-pushes-ios-exploits/
+tests:
+  - name: MCH Control Platform Title Match
+    response:
+      http.title: 'MCH 管控平台 - 登录'
+    expect: match
+  - name: Caishen iOS Exploit Backend Title Match
+    response:
+      http.title: '财神iOS漏洞后台 - Vben Admin'
+    expect: match
+  - name: Energy Rental Storefront Title Match
+    response:
+      http.title: '能量租赁 – 24小时无人值守极速到账'
+    expect: match
+  - name: Benign Administrative Console Near-Miss
+    response:
+      http.title: 'Standard Enterprise Admin Portal'
+    expect: no_match

@@ -21,3 +21,8 @@ filename:("code.jquery.com/jquery-3.6.0.min.js" AND "challenges.cloudflare.com/t
 page.title:"Better Call Saul" AND "gabimaru.live"
 filename:("2mg_pad.php" OR "gifshell.php" OR "2mg_mut.php")
 
+# --- MCH & Caishen Supply Chain Skimmer / iOS Loader (Censys ARC / Nov 2026) ---
+# Source: Aidan Holland, Andrew Northern, Silas Cutler (https://censys.com/blog/mch-and-caishen-supply-chain-poisoning-pushes-ios-exploits/)
+page.title:("MCH 管控平台" OR "财神iOS漏洞后台")
+filename:"track.js" AND domain:"1688360.cc"
+filename:"boot.js" AND domain:"5vobauua3ojpklx.icu"
