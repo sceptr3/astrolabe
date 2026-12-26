@@ -15,3 +15,9 @@ filename:("code.jquery.com/jquery-3.6.0.min.js" AND "challenges.cloudflare.com/t
 # Source: Ilja Krasnjanski (https://krasforge.github.io/UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/)
 # Note: Use urlscan.io response-body recovery to inspect JS bundles for these funnel routes:
 #   /refcode/unlock | /refcode/consume | /refcode/cmd-copy | /track-activity | cmdline_copied
+
+# --- Alfa Team Better Call Saul Webshells & WordPress Staging (Dec 2026) ---
+# Source: Andrew Northern & Mark Ellzey (https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/)
+page.title:"Better Call Saul" AND "gabimaru.live"
+filename:("2mg_pad.php" OR "gifshell.php" OR "2mg_mut.php")
+

@@ -139,6 +139,21 @@ researchers:
       - virustotal
     priority: tier-2
 
+  - name: Andrew Northern & Mark Ellzey
+    handle: censys-arc
+    type: boutique
+    url: https://censys.com/censys-arc/threat-intelligence/
+    focus:
+      - adversary-infrastructure
+      - offensive-ai-frameworks
+      - cenql-hunting
+      - web-delivered-malware
+      - supply-chain
+    platforms:
+      - censys
+      - virustotal
+    priority: tier-1
+
 community_repositories:
   - name: Athar Service Fingerprints
     url: https://github.com/Athar-HQ/Athar

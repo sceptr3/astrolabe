@@ -1,0 +1,15 @@
+# ==============================================================================
+# Astrolabe — VirusTotal Intelligence (VTI) Queries
+# Source: Andrew Northern & Mark Ellzey (Censys ARC, Dec 23, 2026)
+# Campaign: OPNsense University Firewall Mass WordPress Exploitation & Webshells
+# ==============================================================================
+
+# Search for Alfa Team webshell variants by SHA-256 hash
+entity:file (fb251ca7542ef8bd657cf4e4ce0051c6d8125b35bd2bb1530bd2e655bc357ced OR 4489ee578d0c0237f1602a614a9b345d3183ccb38cecd73484e16f4fda35dfba OR 7afac77ddaab72b419f98b14c541f5a8a81a1b2defb74624ebe68730f3f811a9 OR 5dfc8ddcee15a0375f2eded0b5afc61d5eb54cc644c4cc389e6bb920a73201b1 OR e51420b2123f8ad0c15678630eac4e8052573844dd4a25a926a1628bf34fc73a OR 5005e2ce793b50d3f57b1e8ad32450b2485c2c041ea6f68a41fc7bd70bfa3f0c)
+
+# Identify compromised WordPress endpoints hosting staged Ninja Forms or Contact Form 7 shells
+entity:url (url:"/wp-content/uploads/ninja-forms/tmp/" AND (url:".PHTML" OR url:".phar"))
+entity:url (url:"/wp-content/uploads/wp_dndcf7_uploads/wpcf7-files/" AND url:".php")
+
+# Identify URLs referencing the external webshell login background asset
+entity:url outgoing_link:gabimaru.live

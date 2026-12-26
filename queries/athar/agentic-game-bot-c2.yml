@@ -1,0 +1,28 @@
+title: Agentic Offensive Game Download Bot C2 Service (PentestCode)
+target:
+  protocol: http
+detection:
+  selection:
+    port: 408
+    http.status_code: 400
+    http.body|contains: 'Bad request: unknown type'
+  condition: selection
+identifies:
+  family: agentic-game-bot
+  category: c2
+  confidence: high
+references:
+  - https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/
+tests:
+  - name: PentestCode Bot task endpoint on TCP/408
+    response:
+      port: 408
+      http.status_code: 400
+      http.body: 'Bad request: unknown type'
+    expect: match
+  - name: Benign generic HTTP 400
+    response:
+      port: 408
+      http.status_code: 400
+      http.body: '<html><body>400 Bad Request</body></html>'
+    expect: no_match

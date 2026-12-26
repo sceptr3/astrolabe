@@ -36,6 +36,8 @@ astrolabe/
 | `astrolabe-2026-005` | [LegionRelay — Russia-Aligned C2 Cluster](dossiers/2026-legionrelay-scout.md) | Will Thomas | 2026-10-14 | `Team Cymru Scout` | APT / Espionage C2 |
 | `astrolabe-2026-006` | [GRIMBOLT (UNC6201) — X.509 NetBIOS Pivot](dossiers/2026-grimbolt-unc6201-scout.md) | Will Thomas | 2026-03-05 | `Team Cymru Scout` | APT / Espionage C2 |
 | `astrolabe-2026-007` | [Inhospitable — Russian Cyber Espionage](dossiers/2026-inhospitable-russian-espionage.md) | Kenneth Kinion | 2026-08-26 | `Validin` | APT / Espionage / AiTM |
+| `astrolabe-2026-008` | [Agentic Offensive Framework — Game Download Malware](dossiers/2026-agentic-offensive-game-malware.md) | Andrew Northern, Mark Ellzey | 2026-12-22 | `Censys`, `VirusTotal` | Offensive AI / Supply Chain / C2 |
+| `astrolabe-2026-009` | [OPNsense Firewall — Mass WordPress Webshells](dossiers/2026-wordpress-firewall-webshells.md) | Andrew Northern, Mark Ellzey | 2026-12-23 | `Censys`, `VirusTotal`, `urlscan.io` | Web Compromise / Webshell |
 | `astrolabe-2025-001` | [Scattered Spider — Troy Hunt AiTM Phish](dossiers/2025-scattered-spider-validin.md) | Kenneth Kinion | 2025-03-28 | `Validin` | AiTM / Phishing |
 | `astrolabe-evergreen-001` | [Evergreen Pivoting Classics (pDNS & C2)](dossiers/evergreen-pivoting-classics.md) | Matthew, J. Fernandez, `drb_ra` | Evergreen | `Validin`, `Censys`, `urlscan.io` | Crimeware / C2 / AiTM |
 

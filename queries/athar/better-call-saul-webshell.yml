@@ -1,0 +1,27 @@
+title: Alfa Team Better Call Saul Webshell Panel
+target:
+  protocol: http
+detection:
+  selection_title:
+    http.body|contains:
+      - 'Better Call Saul'
+      - 'gabimaru.live/rs/sg.jpg'
+  selection_fields:
+    http.body|contains:
+      - 'name="password"'
+  condition: selection_title and selection_fields
+identifies:
+  family: better-call-saul-webshell
+  category: offensive-tool
+  confidence: high
+references:
+  - https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/
+tests:
+  - name: Deployed Better Call Saul webshell login
+    response:
+      http.body: '<title>target.domain.</title><img src="https://gabimaru.live/rs/sg.jpg" alt="better call saul"><input type="password" name="password">const text = "Better Call Saul";'
+    expect: match
+  - name: Benign site referencing Better Call Saul
+    response:
+      http.body: '<h1>Better Call Saul Fan Page</h1><p>Season review</p>'
+    expect: no_match

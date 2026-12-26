@@ -25,6 +25,18 @@ host.services.cert.added_at > "now-1d/d" and host.services.cert.added_at < "now/
 # --- [2026 CenQL] Favicon SHA-256 Pivot (replaces legacy MD5 favicon field) ---
 web.endpoints.http.favicons.hash_sha256 = "<sha256-favicon-hash>"
 
+# --- [2026 CenQL] PentestCode Dual-Port Game Bot C2 Infrastructure (Andrew Northern & Mark Ellzey) ---
+host.services: (port: 406 and response.status_code: 426) and host.services: (port: 408 and http.response.body: "Bad request: unknown type")
+host.services: (port: 8901 and http.response.body: "setup-instaler.exe")
+autonomous_system.asn: 219337 and host.services.port: 8901
+
+# --- [2026 CenQL] OPNsense University Firewall Staging & Better Call Saul Webshells (Andrew Northern & Mark Ellzey) ---
+web.endpoints.http.response.body: "Better Call Saul" and web.endpoints.http.response.body: "gabimaru.live/rs/sg.jpg"
+host.services: (port: (8080 or 8090) and web.endpoints.http.response.title: "Cookie Controller")
+host.services: (port: 8080 and web.endpoints.http.response.body_hash_sha256: "4210a5d138b66df95aafbc7cb71122dec6c5cee5c2b95d872b1421390f474a6e")
+host.services: (port: 8089 and web.endpoints.http.response.body_hash_sha256: "9601f4ef900cb4fe5d50ef385d48befdba4923f0f4c8739661bdc5b549ab834c")
+
+
 
 # ==============================================================================
 # Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)
