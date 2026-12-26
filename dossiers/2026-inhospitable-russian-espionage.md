@@ -5,6 +5,7 @@ date: 2026-08-26
 authors: ["Kenneth Kinion"]
 source_type: author-driven
 source_url: "https://www.validin.com/blog/inhospitable_russian_cyber_espionage_clusters/"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-inhospitable-russian-espionage.md"
 platforms: ["validin"]
 threat_domains: ["apt", "espionage", "aitm", "c2"]
 tactics: ["Initial Access", "Credential Access", "Defense Evasion"]
@@ -36,6 +37,13 @@ favicon_md5: c66f20f2e39eb2f6a0a4cdbe0d955e5f
 # Validin — WHOIS Registrant Email pivot for UNC6293 lure registration cluster
 registrant_email: given956@2200freefonts[.]com
 ```
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| Validin | Pivot Recipe (Markdown) | Recipe 3: Russian espionage multi-hop WHOIS, CSS hash, and OAuth lure attribution | [queries/validin/scattered-spider-and-pdns-pivots.md](https://github.com/sceptr3/astrolabe/blob/main/queries/validin/scattered-spider-and-pdns-pivots.md) |
+| Athar | YAML Service Fingerprint | Portable HTTP fingerprint for UNC5976 Google Drive OAuth phishing lures | [queries/athar/unc5976-gdrive-lure.yml](https://github.com/sceptr3/astrolabe/blob/main/queries/athar/unc5976-gdrive-lure.yml) |
 
 ## Pivot Chain
 

@@ -5,6 +5,7 @@ date: 2026-11-26
 authors: ["Orion Labs", "Florian Roth", "Matthew (Embee Research)", "Jeremy Fernandez", "drb_ra"]
 source_type: independent
 source_url: "https://orion-labs.tech/research/hunting-nation-state-spyware-censys"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/evergreen-pivoting-classics.md"
 platforms: ["censys", "validin", "urlscan.io", "virustotal"]
 threat_domains: ["spyware", "c2", "crimeware", "aitm", "offensive-ai"]
 tactics: ["Resource Development", "Command and Control", "Credential Access"]
@@ -58,6 +59,16 @@ filename:("code.jquery.com/jquery-3.6.0.min.js" AND "challenges.cloudflare.com/t
 ```
 
 Full query collections live in `queries/censys/spyware-and-c2.cenql`, `queries/athar/`, `queries/urlscan/tds-clickfix-aitm.txt`, and `queries/validin/scattered-spider-and-pdns-pivots.md`.
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| Censys | CenQL / Legacy | Spyware randomized-cert, ARTEX, JARM, and legacy Remcos C2 queries | [queries/censys/spyware-and-c2.cenql](https://github.com/sceptr3/astrolabe/blob/main/queries/censys/spyware-and-c2.cenql) |
+| Athar | YAML Service Fingerprint | Portable HTTP fingerprint for ARTEX agentic offensive framework consoles | [queries/athar/artex-offensive-ai.yml](https://github.com/sceptr3/astrolabe/blob/main/queries/athar/artex-offensive-ai.yml) |
+| Athar | YAML Service Fingerprint | Portable TLS fingerprint for Remcos RAT C2 empty self-signed certs & JA4S | [queries/athar/remcos-empty-cert-ja4s.yml](https://github.com/sceptr3/astrolabe/blob/main/queries/athar/remcos-empty-cert-ja4s.yml) |
+| urlscan.io | urlscan Queries | Tycoon 2FA AiTM static resource and Turnstile hunting heuristics | [queries/urlscan/tds-clickfix-aitm.txt](https://github.com/sceptr3/astrolabe/blob/main/queries/urlscan/tds-clickfix-aitm.txt) |
+| Validin | Pivot Recipe (Markdown) | Recipe 2: Crimeware pDNS and `/24` CIDR DDNS pivoting baseline | [queries/validin/scattered-spider-and-pdns-pivots.md](https://github.com/sceptr3/astrolabe/blob/main/queries/validin/scattered-spider-and-pdns-pivots.md) |
 
 ## Pivot Chain
 

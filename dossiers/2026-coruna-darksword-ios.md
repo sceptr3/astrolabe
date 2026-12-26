@@ -5,6 +5,7 @@ date: 2026-12-21
 authors: ["Joseliyo Sánchez"]
 source_type: boutique-or-author-driven
 source_url: "https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-coruna-darksword-ios.md"
 platforms: ["virustotal"]
 threat_domains: ["mobile-exploit", "watering-hole", "infostealer"]
 tactics: ["Initial Access", "Execution", "Exfiltration"]
@@ -40,6 +41,13 @@ entity:file engines:coruna
 ```
 
 See also the verbatim Livehunt URL YARA rule in `queries/virustotal/coruna-darksword-livehunt.yar`.
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| VirusTotal (VTI) | VTI Search Queries | URL Scanning 2.0 runtime JS global, outgoing-link, and file-level kit queries | [queries/virustotal/coruna-darksword-vti.txt](https://github.com/sceptr3/astrolabe/blob/main/queries/virustotal/coruna-darksword-vti.txt) |
+| VirusTotal (Livehunt) | YARA Rule | Livehunt URL YARA rule monitoring Coruna & DarkSword loader links | [queries/virustotal/coruna-darksword-livehunt.yar](https://github.com/sceptr3/astrolabe/blob/main/queries/virustotal/coruna-darksword-livehunt.yar) |
 
 ## Pivot Chain
 

@@ -5,6 +5,7 @@ date: 2026-03-05
 authors: ["Will Thomas"]
 source_type: boutique-or-author-driven
 source_url: "https://www.team-cymru.com/post/grimbolt-c2-infrastructure-mapping-and-reconnaisssance"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-grimbolt-unc6201-scout.md"
 platforms: ["team-cymru-scout"]
 threat_domains: ["apt", "c2", "zero-day", "backdoor"]
 tactics: ["Resource Development", "Initial Access", "Command and Control"]
@@ -25,6 +26,12 @@ x509.subject = "CN=WIN-DO6FVJH67FN"
 ```
 
 See also `queries/team-cymru-scout/apt-c2-hunts.txt`.
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| Team Cymru Scout | Scout Queries | GRIMBOLT / UNC6201 X.509 NetBIOS certificate CN pivot query | [queries/team-cymru-scout/apt-c2-hunts.txt](https://github.com/sceptr3/astrolabe/blob/main/queries/team-cymru-scout/apt-c2-hunts.txt) |
 
 ## Pivot Chain
 

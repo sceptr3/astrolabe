@@ -5,6 +5,7 @@ date: YYYY-MM-DD
 authors: ["<Author Name or Handle>"]
 source_type: independent # independent | boutique-or-author-driven | community
 source_url: "https://example.com/research-post"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/<YYYY>-<slug>.md"
 platforms: ["censys", "virustotal", "urlscan.io", "validin", "team-cymru-scout"]
 threat_domains: ["c2", "loader", "infostealer", "apt", "clickfix", "tds", "aitm"]
 tactics: ["Initial Access", "Defense Evasion", "Command and Control"]
@@ -23,6 +24,12 @@ query_files:
 # <Platform> — <Brief purpose of query>
 <verbatim runnable query>
 ```
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| `<Platform>` | `<Format>` | `<Brief description of query file>` | [queries/<platform>/<file>](https://github.com/sceptr3/astrolabe/blob/main/queries/<platform>/<file>) |
 
 ## Pivot Chain
 

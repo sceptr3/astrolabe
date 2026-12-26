@@ -5,6 +5,7 @@ date: 2025-03-28
 authors: ["Kenneth Kinion"]
 source_type: boutique-or-author-driven
 source_url: "https://www.validin.com/blog/pulling_threads_on_phishing_campaign/"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2025-scattered-spider-validin.md"
 platforms: ["validin"]
 threat_domains: ["aitm", "phishing", "saas-compromise"]
 tactics: ["Credential Access", "Defense Evasion", "Collection"]
@@ -34,6 +35,12 @@ registrant_state: "123123" + registrar: "NICENIC INTERNATIONAL GROUP" + register
 ```
 
 See full step-by-step recipe in `queries/validin/scattered-spider-and-pdns-pivots.md`.
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| Validin | Pivot Recipe (Markdown) | Recipe 1: Scattered Spider AiTM multi-layer pDNS, host-response, and WHOIS cluster expansion | [queries/validin/scattered-spider-and-pdns-pivots.md](https://github.com/sceptr3/astrolabe/blob/main/queries/validin/scattered-spider-and-pdns-pivots.md) |
 
 ## Pivot Chain
 

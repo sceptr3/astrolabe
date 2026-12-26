@@ -5,6 +5,7 @@ date: 2026-10-25
 authors: ["Ilja Krasnjanski"]
 source_type: independent
 source_url: "https://krasforge.github.io/UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-unk-deaddrop-clickfix.md"
 platforms: ["urlscan.io", "pdns", "ct-logs"]
 threat_domains: ["clickfix", "initial-access", "infostealer", "dead-drop"]
 tactics: ["Initial Access", "Defense Evasion", "Command and Control"]
@@ -34,6 +35,12 @@ alb_verify
 staging:  23.137.104[.]77
 serving:  208.84.100[.]64 | 65.110.40[.]18 | 193.160.32[.]243 | 170.205.28[.]251
 ```
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| urlscan.io | urlscan Queries | UNK_DeadDrop ClickFix funnel route and response-body triage markers | [queries/urlscan/tds-clickfix-aitm.txt](https://github.com/sceptr3/astrolabe/blob/main/queries/urlscan/tds-clickfix-aitm.txt) |
 
 ## Pivot Chain
 

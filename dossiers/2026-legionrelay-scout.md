@@ -5,6 +5,7 @@ date: 2026-10-14
 authors: ["Will Thomas"]
 source_type: boutique-or-author-driven
 source_url: "https://www.team-cymru.com/post/threat-hunting-legionrelay-c2-servers-ukraine"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-legionrelay-scout.md"
 platforms: ["team-cymru-scout"]
 threat_domains: ["apt", "c2", "rat"]
 tactics: ["Initial Access", "Command and Control"]
@@ -26,6 +27,13 @@ openports.banner = "France Education" asn = "26383" openports.port = "8000"
 ```
 
 See also `queries/team-cymru-scout/apt-c2-hunts.txt` and `queries/athar/legionrelay-c2.yml`.
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| Team Cymru Scout | Scout Queries | LegionRelay C2 three-attribute Scout pivot query (AS26383 + TCP/8000 + banner) | [queries/team-cymru-scout/apt-c2-hunts.txt](https://github.com/sceptr3/astrolabe/blob/main/queries/team-cymru-scout/apt-c2-hunts.txt) |
+| Athar | YAML Service Fingerprint | Portable HTTP fingerprint for LegionRelay C2 servers (GREYVIBE / UAC-0247) | [queries/athar/legionrelay-c2.yml](https://github.com/sceptr3/astrolabe/blob/main/queries/athar/legionrelay-c2.yml) |
 
 ## Pivot Chain
 

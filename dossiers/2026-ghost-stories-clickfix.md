@@ -5,6 +5,7 @@ date: 2026-06-23
 authors: ["Claudio Bono"]
 source_type: boutique-or-author-driven
 source_url: "https://blog.sicuranext.com/ghost-stories-investigating-an-undocumented-clickfix-c2-in-ghost-cms/"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-ghost-stories-clickfix.md"
 platforms: ["censys", "shodan", "virustotal"]
 threat_domains: ["clickfix", "web-compromise", "c2"]
 tactics: ["Initial Access", "Persistence", "Defense Evasion"]
@@ -32,6 +33,13 @@ curl -s -A '<research-ua>' 'https://<victim>/<article>/' | grep -o 'ghost_once_f
 ```
 
 See also the portable Athar rule in `queries/athar/ghost-clickfix-loader.yml`.
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| Athar | YAML Service Fingerprint | Portable HTTP fingerprint for Ghost CMS CVE-2026-26980 ClickFix loader | [queries/athar/ghost-clickfix-loader.yml](https://github.com/sceptr3/astrolabe/blob/main/queries/athar/ghost-clickfix-loader.yml) |
+| Censys | CenQL | Censys Platform CenQL enumeration queries (including Ghost CMS baseline) | [queries/censys/spyware-and-c2.cenql](https://github.com/sceptr3/astrolabe/blob/main/queries/censys/spyware-and-c2.cenql) |
 
 ## Pivot Chain
 

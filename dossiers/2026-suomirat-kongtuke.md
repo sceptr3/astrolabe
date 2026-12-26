@@ -5,6 +5,7 @@ date: 2026-12-18
 authors: ["Daniel Stepanic", "Jia Yu Chan"]
 source_type: boutique-or-author-driven
 source_url: "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
+dossier_url: "https://github.com/sceptr3/astrolabe/blob/main/dossiers/2026-suomirat-kongtuke.md"
 platforms: ["urlscan.io", "virustotal"]
 threat_domains: ["tds", "clickfix", "backdoor", "loader", "worm"]
 tactics: ["Defense Evasion", "Command and Control", "Lateral Movement"]
@@ -23,6 +24,12 @@ query_files:
 # urlscan.io — Discover compromised websites proxying the KongTuke ClickFix loader
 filename:"/asset-cache/fjs"
 ```
+
+## Query Resources
+
+| Platform | Format | Description | GitHub Resource |
+|---|---|---|---|
+| urlscan.io | urlscan Queries | KongTuke TDS / SUOMIRAT first-party proxied loader query (`/asset-cache/fjs`) | [queries/urlscan/tds-clickfix-aitm.txt](https://github.com/sceptr3/astrolabe/blob/main/queries/urlscan/tds-clickfix-aitm.txt) |
 
 ## Pivot Chain
 
