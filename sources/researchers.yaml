@@ -1,0 +1,162 @@
+researchers:
+  - name: Ilja Krasnjanski
+    handle: krasforge
+    type: independent
+    url: https://krasforge.github.io/UNK_DeadDrop/
+    focus:
+      - clickfix
+      - supply-chain
+      - dead-drop-c2
+      - infrastructure-pivoting
+    platforms:
+      - urlscan.io
+      - pdns
+      - ct-logs
+    priority: tier-1
+
+  - name: Matthew (Embee Research)
+    handle: embee_research
+    type: independent
+    url: https://www.embeeresearch.io/
+    focus:
+      - pdns-pivoting
+      - malware-analysis
+      - ghidra
+      - cyberchef
+      - llm-infra-hunting
+    platforms:
+      - validin
+      - virustotal
+      - urlscan.io
+    priority: tier-1
+
+  - name: Will Thomas
+    handle: BushidoToken
+    type: author-driven
+    url: https://blog.bushidotoken.net/
+    secondary_url: https://www.team-cymru.com/blog
+    focus:
+      - apt-infrastructure
+      - cybercrime
+      - x509-pivoting
+      - netflow
+    platforms:
+      - team-cymru-scout
+      - virustotal
+    priority: tier-1
+
+  - name: Florian Roth
+    handle: cyb3rops
+    type: independent
+    url: https://cyb3rops.medium.com/
+    repo: https://github.com/Athar-HQ/Athar
+    focus:
+      - service-fingerprinting
+      - athar
+      - sigma
+      - yara
+      - offensive-ai-infra
+    platforms:
+      - censys
+      - urlscan.io
+      - shodan
+      - fofa
+    priority: tier-1
+
+  - name: Kenneth Kinion
+    handle: kenneth-kinion
+    type: author-driven
+    url: https://www.validin.com/blog/
+    focus:
+      - aitm-phishing
+      - apt-infrastructure
+      - host-response-pivoting
+      - whois-pivoting
+    platforms:
+      - validin
+    priority: tier-1
+
+  - name: Claudio Bono
+    handle: sicuranext
+    type: author-driven
+    url: https://blog.sicuranext.com/
+    focus:
+      - mass-web-scanning
+      - clickfix
+      - web-cms-compromise
+      - indicator-independent-c2
+    platforms:
+      - shodan
+      - censys
+      - virustotal
+    priority: tier-1
+
+  - name: Max Kersten
+    handle: maxkersten
+    type: independent
+    url: https://maxkersten.nl/category/malware-analysis/
+    focus:
+      - binary-analysis
+      - malware-config-extraction
+      - ghidra
+    platforms:
+      - virustotal
+    priority: tier-1
+
+  - name: Orion Labs
+    handle: orion-labs
+    type: boutique
+    url: https://orion-labs.tech/research/hunting-nation-state-spyware-censys
+    focus:
+      - commercial-spyware
+      - cenql
+      - tls-fingerprinting
+    platforms:
+      - censys
+    priority: tier-1
+
+  - name: Jeremy Fernandez
+    handle: sojubear
+    type: independent
+    url: https://jeremy-fernandez.medium.com/
+    focus:
+      - c2-fingerprinting
+      - open-directories
+      - threatfox
+    platforms:
+      - censys
+    priority: tier-2
+
+  - name: Joseliyo Sánchez
+    handle: virustotal-blog
+    type: author-driven
+    url: https://blog.virustotal.com/
+    focus:
+      - vti-hunting
+      - livehunt-yara
+      - mobile-exploit-kits
+    platforms:
+      - virustotal
+    priority: tier-2
+
+community_repositories:
+  - name: Athar Service Fingerprints
+    url: https://github.com/Athar-HQ/Athar
+    focus:
+      - portable-service-fingerprints
+      - cenql-conversion
+      - urlscan-conversion
+
+  - name: Awesome-Malicious-Infra-Hunting-Queries
+    url: https://github.com/frknaykc/Awesome-Malicious-Infra-Hunting-Queries
+    focus:
+      - censys-queries
+      - urlscan-queries
+      - shodan-queries
+
+  - name: MANTIS
+    url: https://github.com/fareedfauzi/MANTIS
+    focus:
+      - multi-engine-infra-pivoting
+      - c2-hunting-catalog
+      - ja4-jarm-fingerprinting

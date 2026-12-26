@@ -1,0 +1,34 @@
+title: Remcos RAT C2 - Empty Self-Signed TLS Certificate & JA4S
+target:
+  protocol: tls
+detection:
+  selection:
+    banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+    tls.cert.self_signed: true
+    tls.cert.subject_dn: ''
+    tls.cert.issuer_dn: ''
+    tls.ja4s: 't130200_1301_234ea6891581'
+  condition: selection
+identifies:
+  family: remcos
+  category: c2
+  confidence: high
+references:
+  - https://community.censys.com/use-cases-queries-and-findings-31/index2.html
+tests:
+  - name: Remcos empty-cert TLS listener
+    response:
+      banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      tls.cert.self_signed: true
+      tls.cert.subject_dn: ''
+      tls.cert.issuer_dn: ''
+      tls.ja4s: 't130200_1301_234ea6891581'
+    expect: match
+  - name: Standard HTTPS server with populated cert
+    response:
+      banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      tls.cert.self_signed: false
+      tls.cert.subject_dn: 'CN=example.com'
+      tls.cert.issuer_dn: 'CN=R10, O=Lets Encrypt'
+      tls.ja4s: 't130200_1301_234ea6891581'
+    expect: no_match

@@ -1,0 +1,29 @@
+title: Ghost CMS Compromised Post - ClickFix Loader (CVE-2026-26980)
+target:
+  protocol: http
+detection:
+  selection_marker:
+    http.body|contains:
+      - 'ghost_once_footer_'
+      - 'btoa(a.origin)'
+  selection_loader:
+    http.body|contains|all:
+      - 'atob('
+      - 'createElement("script")'
+      - 'appendChild('
+  condition: selection_marker and selection_loader
+identifies:
+  family: ghost-clickfix-loader
+  category: loader
+  confidence: high
+references:
+  - https://blog.sicuranext.com/ghost-stories-investigating-an-undocumented-clickfix-c2-in-ghost-cms/
+tests:
+  - name: Injected Ghost article page
+    response:
+      http.body: '<script>(function(){var k="ghost_once_footer_a1b2";var d=atob("aHR0cHM6Ly8=");c=document.createElement("script");c.id=btoa(a.origin);b.appendChild(c);})();</script>'
+    expect: match
+  - name: Clean Ghost article page
+    response:
+      http.body: '<html><head><meta name="generator" content="Ghost 6.19"></head><body>Hello world</body></html>'
+    expect: no_match

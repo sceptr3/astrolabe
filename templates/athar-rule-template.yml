@@ -1,0 +1,23 @@
+title: <Descriptive Rule Title>
+target:
+  protocol: http # http | tls | banner | multi
+detection:
+  selection:
+    http.title|contains:
+      - '<distinctive title fragment>'
+  condition: selection
+identifies:
+  family: <family-slug>
+  category: c2 # c2 | phishing | offensive-tool | loader | spyware
+  confidence: high # high | medium | low
+references:
+  - https://example.com/source-writeup
+tests:
+  - name: Positive match example
+    response:
+      http.title: '<distinctive title fragment> — Admin'
+    expect: match
+  - name: Benign near-miss example
+    response:
+      http.title: 'Example Benign Service'
+    expect: no_match

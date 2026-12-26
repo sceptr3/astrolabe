@@ -1,0 +1,19 @@
+# ==============================================================================
+# Astrolabe — Team Cymru Pure Signal Scout Queries
+# Author: Will Thomas (@BushidoToken) — Team Cymru
+# ==============================================================================
+
+# --- LegionRelay C2 Cluster (GREYVIBE / UAC-0247, Oct 14, 2026) ---
+# Source: https://www.team-cymru.com/post/threat-hunting-legionrelay-c2-servers-ukraine
+# Surfaced 5 previously unreported C2 servers on AS26383
+openports.banner = "France Education" asn = "26383" openports.port = "8000"
+
+# --- GRIMBOLT / UNC6201 Cloned-VM C2 Cluster (Mar 5, 2026) ---
+# Source: https://www.team-cymru.com/post/grimbolt-c2-infrastructure-mapping-and-reconnaisssance
+# Pivoted from 149.248.11[.]71 via reused non-sysprepped Windows RDP X.509 CN
+x509.subject = "CN=WIN-DO6FVJH67FN"
+
+# --- Operational Relay Box (ORB) Hunting Baselines (Feb 2026) ---
+# Sources: Team Cymru UNC3886 & Critical Infrastructure ORB Research
+tag = "orb" cc = "SG"
+comms.tag1 = "ics" comms.tag2 = "orb"

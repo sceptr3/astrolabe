@@ -1,0 +1,39 @@
+# ==============================================================================
+# Astrolabe — VirusTotal Intelligence (VTI) Queries
+# Source: Joseliyo Sanchez (VirusTotal Blog, Dec 21, 2026)
+# Campaign: Coruna & DarkSword iOS Exploit Kits (URL Scanning 2.0)
+# ==============================================================================
+
+# Cluster Coruna / DarkSword pages by leaked runtime JS globals (871 URLs observed)
+entity:url (javascript_variable:__LAB_DEVICE_UUID__ OR javascript_variable:__LAB_EXFIL_DOMAIN__ OR javascript_variable:__CORUNA_CHANNEL__)
+
+# Surface zero-detection exploit delivery pages missed by engines
+entity:url (javascript_variable:launchExploitChain OR javascript_variable:__exfilBoot OR javascript_variable:isGhostWaveIos) p:0
+
+# Filter by specific kit chain recorded in __LAB_CHAIN__
+entity:url javascript_variable:__LAB_CHAIN__ javascript_variable:darksword
+entity:url javascript_variable:__LAB_CHAIN__ javascript_variable:out_of_scope
+
+# Pivot on a known exfiltration host embedded in global JS variables
+entity:url javascript_variable:ai2.0neclaw.com
+
+# Discover compromised websites linking to shared loader scripts
+entity:url outgoing_link:solidgatedomain.com
+entity:url outgoing_link:feedbuzzly.com
+entity:url outgoing_link:land.k8n8.shop
+entity:url outgoing_link:0tx.bar
+entity:url outgoing_link:pdcore01.com
+
+# Broad loader-path hunts (triage results before blocking)
+entity:url outgoing_link:*rce_loader.js*
+entity:url outgoing_link:*/next-chain/*
+entity:url outgoing_link:*lp-router2.js*
+
+# Bare-IP and "Verify" disguise pages
+entity:url javascript_variable:__LAB_EXFIL_DOMAIN__ title:Verify
+entity:url javascript_variable:__LAB_EXFIL_DOMAIN__ tag:ip
+
+# Time-bounded URL monitoring and file-level kit tracking
+entity:url (javascript_variable:__LAB_DEVICE_UUID__ OR javascript_variable:__LAB_EXFIL_DOMAIN__ OR javascript_variable:__CORUNA_CHANNEL__) fs:2026-12-14+
+entity:file engines:darksword
+entity:file engines:coruna

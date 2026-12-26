@@ -1,0 +1,48 @@
+# ==============================================================================
+# Astrolabe — Censys Hunting Queries (2026 CenQL + Legacy Baselines)
+# Note: Censys deprecated Legacy Search in Sept 2026 in favor of CenQL.
+# ==============================================================================
+
+# --- [2026 CenQL] Spyware & C2 Randomized Self-Signed Certificate Pattern (Orion Labs) ---
+host.services: (
+  cert.parsed.issuer.organization =~ "^[a-z0-9]{8}$" and
+  cert.parsed.issuer.locality =~ "^[a-z0-9]{8}$" and
+  cert.parsed.issuer.common_name =~ "^[a-z0-9]{8}$"
+)
+
+# --- [2026 CenQL] ARTEX Agentic Offensive Framework Consoles (Florian Roth / Gameel Ali) ---
+host.services.endpoints.http.html_title=~".*自主渗透测试控制台"
+
+# --- [2026 CenQL] Ghost CMS Discovery Seed for CVE-2026-26980 Audits (Claudio Bono) ---
+host.services.software.product = "Ghost"
+
+# --- [2026 CenQL] Typosquatting & Prospective C2 / JARM / Threat-Label Pivots (Orion Labs) ---
+web.hostname: twist("targetdomain.com") and not web.hostname = "targetdomain.com"
+host.services: (jarm.fingerprint = "<known-jarm>")
+host.services.threats.type = "C2_SERVER"
+host.services.cert.added_at > "now-1d/d" and host.services.cert.added_at < "now/d"
+
+# --- [2026 CenQL] Favicon SHA-256 Pivot (replaces legacy MD5 favicon field) ---
+web.endpoints.http.favicons.hash_sha256 = "<sha256-favicon-hash>"
+
+
+# ==============================================================================
+# Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)
+# ==============================================================================
+
+# --- [Legacy] Zero-VT Remcos C2 via Empty Banner + Empty Self-Signed Cert + JA4S (drb_ra) ---
+same_service(
+  services.banner_hashes="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" and
+  services.tls.certificates.leaf_data.signature.self_signed=`true` and
+  not services.tls.certificate.parsed.subject_dn:?* and
+  not services.tls.certificate.parsed.issuer_dn:?* and
+  services.tls.ja4s: t130200_1301_234ea6891581
+)
+
+# --- [Legacy] Baseline C2 Framework Fingerprints (Jeremy Fernandez) ---
+services.tls.certificates.leaf_data.issuer.common_name="Major Cobalt Strike"
+services.tls.certificates.leaf_data.subject_dn:"multiplayer"
+services.banner:"X-Havoc"
+services.http.response.body_hash="sha1:1a279f5df4103743b823ec2a6a08436fdf63fe30"
+services.http.response.html_title="Mythic"
+services.http.response.html_title="Covenant"

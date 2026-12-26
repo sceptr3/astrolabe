@@ -1,0 +1,28 @@
+title: LegionRelay C2 Server (GREYVIBE / UAC-0247)
+target:
+  protocol: http
+detection:
+  selection:
+    port: 8000
+    http.server|contains: 'uvicorn'
+    banner|contains: 'France Education'
+  condition: selection
+identifies:
+  family: legionrelay
+  category: c2
+  confidence: high
+references:
+  - https://www.team-cymru.com/post/threat-hunting-legionrelay-c2-servers-ukraine
+tests:
+  - name: LegionRelay Uvicorn server on TCP/8000
+    response:
+      port: 8000
+      http.server: 'uvicorn'
+      banner: 'HTTP/1.1 200 OK\r\nserver: uvicorn\r\n\r\n<title>France Education</title>'
+    expect: match
+  - name: Unrelated Uvicorn API on TCP/8000
+    response:
+      port: 8000
+      http.server: 'uvicorn'
+      banner: 'HTTP/1.1 200 OK\r\nserver: uvicorn\r\n\r\n{"status":"ok"}'
+    expect: no_match

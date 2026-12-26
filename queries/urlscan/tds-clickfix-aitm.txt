@@ -1,0 +1,17 @@
+# ==============================================================================
+# Astrolabe — urlscan.io Hunting Queries (TDS, ClickFix, AiTM)
+# ==============================================================================
+
+# --- KongTuke TDS / SUOMIRAT ClickFix First-Party Proxied Loader (Dec 2026) ---
+# Source: https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+filename:"/asset-cache/fjs"
+
+# --- Tycoon 2FA AiTM Phishing Kit — Classic Static Resource Heuristics (Evergreen) ---
+# Sources: Sekoia / Obsidian Security
+filename:("pages-godaddy.css" AND "pages-okta.css")
+filename:("code.jquery.com/jquery-3.6.0.min.js" AND "challenges.cloudflare.com/turnstile/v0/api.js")
+
+# --- UNK_DeadDrop ClickFix Response-Body Triage Markers (Oct–Nov 2026) ---
+# Source: Ilja Krasnjanski (https://krasforge.github.io/UNK_DeadDrop/articles/01-clickfix-clipboard-manipulation/)
+# Note: Use urlscan.io response-body recovery to inspect JS bundles for these funnel routes:
+#   /refcode/unlock | /refcode/consume | /refcode/cmd-copy | /track-activity | cmdline_copied

@@ -1,0 +1,29 @@
+title: Agentic Offensive Framework - ARTEX family
+target:
+  protocol: http
+detection:
+  selection:
+    http.title|contains:
+      - 'Autonomous Penetration Testing Console'
+      - '自主渗透测试控制台'
+  condition: selection
+identifies:
+  family: artex
+  category: offensive-tool
+  confidence: high
+references:
+  - https://cyb3rops.medium.com/athar-a-standard-for-service-fingerprints-448abd5d5b2a
+  - https://censys.com/blog/artex-agentic-asbestos/
+tests:
+  - name: ARTEX console (English)
+    response:
+      http.title: 'ARTEX — Autonomous Penetration Testing Console'
+    expect: match
+  - name: ARTEX console (Chinese rebrand)
+    response:
+      http.title: 'NKW — 自主渗透测试控制台'
+    expect: match
+  - name: Benign pentest vendor page
+    response:
+      http.title: 'Penetration Testing Services | Example Corp'
+    expect: no_match
