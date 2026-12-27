@@ -154,6 +154,20 @@ researchers:
       - virustotal
     priority: tier-1
 
+  - name: Jonas Gyllenhammar
+    handle: jonas-gyllenhammar
+    type: author-driven
+    url: https://censys.com/blog/gophish-at-global-scale-tracing-a-multi-continent-phishing-campaign/
+    focus:
+      - aitm-phishing
+      - adversary-infrastructure
+      - cert-pivoting
+      - evilgophish
+      - gophish-tracking
+    platforms:
+      - censys
+    priority: tier-1
+
 community_repositories:
   - name: Athar Service Fingerprints
     url: https://github.com/Athar-HQ/Athar

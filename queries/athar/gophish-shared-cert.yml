@@ -1,0 +1,22 @@
+title: Gophish and Evilgophish Shared Admin Panel Certificate
+target:
+  protocol: tls
+detection:
+  selection:
+    tls.cert.sha256: '31fa1963c1ce96b987713a353953c7d23dce3d9b3c06c1ae7bceb552471791c8'
+  condition: selection
+identifies:
+  family: gophish
+  category: phishing
+  confidence: high
+references:
+  - https://censys.com/blog/gophish-at-global-scale-tracing-a-multi-continent-phishing-campaign/
+tests:
+  - name: Replicated Gophish / Evilgophish admin TLS certificate match
+    response:
+      tls.cert.sha256: '31fa1963c1ce96b987713a353953c7d23dce3d9b3c06c1ae7bceb552471791c8'
+    expect: match
+  - name: Benign TLS certificate near-miss
+    response:
+      tls.cert.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+    expect: no_match
