@@ -59,3 +59,4 @@ astrolabe/
 2. Extract runnable platform queries into `queries/<platform>/` and, where applicable, add a portable YAML rule in `queries/athar/` using `templates/athar-rule-template.yml`.
 3. Add newly discovered independent researchers to `sources/researchers.yaml`.
 4. Update the Dossier Index table above.
+5. Validate and publish changes via `scripts/publish-research.sh "<TODAY_SGT>" "<summary>"` (or the Branch + PR auto-merge workflow) to satisfy GitHub default branch protections.
