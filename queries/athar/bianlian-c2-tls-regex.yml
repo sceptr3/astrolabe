@@ -1,0 +1,31 @@
+title: BianLian Go Trojan C2 - Randomized TLS Certificate & Empty Banner
+target:
+  protocol: tls
+detection:
+  selection_banner:
+    banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  selection_cert:
+    tls.cert.subject_dn|re: '^C=[a-zA-Z0-9]{16}, O=[a-zA-Z0-9]{16}, OU=[a-zA-Z0-9]{16}$'
+  condition: selection_banner and selection_cert
+identifies:
+  family: bianlian
+  category: c2
+  confidence: high
+references:
+  - https://www.embeeresearch.io/building-advanced-censys-queries-utilising-regex-bianlian/
+tests:
+  - name: BianLian C2 TLS Certificate Match (185.248.100.118)
+    response:
+      banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      tls.cert.subject_dn: 'C=ID5hgJb31CGtxS3R, O=NgOiQK7LZP5nKyTE, OU=fcr8shEwbsebOGQc'
+    expect: match
+  - name: Standard Web Certificate Mismatch
+    response:
+      banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      tls.cert.subject_dn: 'CN=example.com, O=Example LLC, L=San Francisco, ST=California, C=US'
+    expect: no_match
+  - name: Non-Matching Subject Length
+    response:
+      banner.sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      tls.cert.subject_dn: 'C=US, O=Short, OU=Testing'
+    expect: no_match

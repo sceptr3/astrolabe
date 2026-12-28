@@ -1,0 +1,11 @@
+# ==============================================================================
+# Astrolabe — VirusTotal Intelligence (VTI) Queries
+# Source: Matthew (Embee Research, Nov 27, 2023 / Backfill)
+# Campaign: BianLian Go Trojan & C2 Infrastructure
+# ==============================================================================
+
+# Search for BianLian C2 IPs discovered via Censys TLS regex fingerprinting
+entity:ip (185.248.100.118 OR 149.154.158.34 OR 149.154.158.199 OR 103.57.250.152 OR 94.131.98.34 OR 45.86.163.224 OR 43.139.241.58 OR 13.215.227.78 OR 2.58.14.41)
+
+# Surface communicating Go-based BianLian trojan samples contacting verified C2 nodes
+entity:file (engines:bianlian OR tag:bianlian) AND (crowdsourced_yara:bianlian)
