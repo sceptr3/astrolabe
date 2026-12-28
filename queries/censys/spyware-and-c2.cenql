@@ -52,6 +52,9 @@ cert.parsed.subject_key_info.fingerprint_sha256: "779e71ea58df0dca652264f7ff3044
 host.services.threats.name: "Evilgophish"
 cert.names: "office365-soporte.es" or cert.names: "beehacker.es" or cert.names: "vtb.news"
 
+# --- [2026 CenQL] BianLian Go Trojan C2 Randomized 16-Char TLS Subject DN & Empty Banner (Matthew, Embee Research) ---
+host.services: (banner.sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" and cert.parsed.subject_dn =~ "^C=[a-zA-Z0-9]{16}, O=[a-zA-Z0-9]{16}, OU=[a-zA-Z0-9]{16}$")
+
 
 # ==============================================================================
 # Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)
@@ -73,3 +76,8 @@ services.banner:"X-Havoc"
 services.http.response.body_hash="sha1:1a279f5df4103743b823ec2a6a08436fdf63fe30"
 services.http.response.html_title="Mythic"
 services.http.response.html_title="Covenant"
+
+# --- [Legacy] BianLian Go Trojan C2 TLS Regex & Free Wildcard Baseline (Matthew, Embee Research) ---
+services.banner_hashes="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" and services.tls.certificates.leaf_data.subject_dn:/C=.{16}, O=.{16}, OU=.{16}/
+services.banner_hashes="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" and services.tls.certificates.leaf_data.subject_dn:"C=????????????????, O=????????????????, OU=????????????????"
+
