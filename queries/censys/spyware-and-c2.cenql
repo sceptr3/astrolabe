@@ -55,6 +55,11 @@ cert.names: "office365-soporte.es" or cert.names: "beehacker.es" or cert.names: 
 # --- [2026 CenQL] BianLian Go Trojan C2 Randomized 16-Char TLS Subject DN & Empty Banner (Matthew, Embee Research) ---
 host.services: (banner.sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" and cert.parsed.subject_dn =~ "^C=[a-zA-Z0-9]{16}, O=[a-zA-Z0-9]{16}, OU=[a-zA-Z0-9]{16}$")
 
+# --- [2026 CenQL] Ligolo-ng, VShell & FortiGate Targets (Will Thomas, Team Cymru) ---
+host.services: (port: 4443 and cert.parsed.issuer.organization: "ligolo")
+host.services.port: 8084
+host.services: (port: 8443 and web.endpoints.http.response.title: "FortiGate")
+
 
 # ==============================================================================
 # Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)

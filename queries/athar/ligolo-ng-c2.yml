@@ -1,0 +1,22 @@
+title: Ligolo-ng Reverse Tunneling & Pivoting C2 Server
+target:
+  protocol: tls
+detection:
+  selection:
+    tls.cert.issuer.organization: 'ligolo'
+  condition: selection
+identifies:
+  family: ligolo-ng
+  category: offensive-tool
+  confidence: high
+references:
+  - https://www.team-cymru.com/post/c2-tracking-changing-fingerprints
+tests:
+  - name: Ligolo-ng Self-Signed Certificate Match
+    response:
+      tls.cert.issuer.organization: 'ligolo'
+    expect: match
+  - name: Standard Web Certificate Mismatch
+    response:
+      tls.cert.issuer.organization: "Let's Encrypt"
+    expect: no_match
