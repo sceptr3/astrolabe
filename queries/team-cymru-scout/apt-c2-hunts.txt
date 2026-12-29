@@ -17,3 +17,17 @@ x509.subject = "CN=WIN-DO6FVJH67FN"
 # Sources: Team Cymru UNC3886 & Critical Infrastructure ORB Research
 tag = "orb" cc = "SG"
 comms.tag1 = "ics" comms.tag2 = "orb"
+
+# --- C2 Tracking When Fingerprints Change (Will Thomas / Team Cymru, Dec 9, 2026) ---
+# Source: https://www.team-cymru.com/post/c2-tracking-changing-fingerprints
+# Ligolo-ng C2 reverse TCP/TLS listener and outbound FortiGate VPN probing
+openports.port = "4443" and x509.issuer = "O=ligolo"
+comms.port = "8443" and comms.ip = "31.169.126.32"
+
+# VShell C2 persistent TCP beaconing listener
+openports.port = "8084"
+asn = "399629" and openports.port = "8084"
+
+# Sliver WireGuard C2 UDP beaconing listener
+openports.port = "51820" and openports.protocol = "udp"
+tag = "sliver" and comms.port = "51820"

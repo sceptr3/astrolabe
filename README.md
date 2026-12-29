@@ -41,6 +41,7 @@ astrolabe/
 | `astrolabe-2026-010` | [MCH & Caishen — Supply Chain Skimmer & iOS Exploits](dossiers/2026-mch-caishen-supply-chain.md) | Aidan Holland, Andrew Northern, Silas Cutler | 2026-11-17 | `Censys`, `urlscan.io` | Supply Chain / Mobile Exploit / C2 |
 | `astrolabe-2026-011` | [Gophish & Evilgophish — Multi-Continent Reused Admin Cert](dossiers/2026-gophish-scale-censys.md) | Jonas Gyllenhammar | 2026-12-18 | `Censys` | AiTM / Phishing / C2 |
 | `astrolabe-2026-012` | [BianLian — Regex TLS Certificate & Empty Banner C2](dossiers/2026-bianlian-c2-tls-regex.md) | Matthew (Embee Research) | 2026-12-29 | `Censys`, `VirusTotal` | C2 / Loader / Ransomware |
+| `astrolabe-2026-013` | [Tracking C2 Infrastructure When Fingerprints Change](dossiers/2026-c2-tracking-changing-fingerprints.md) | Will Thomas | 2026-12-30 | `Team Cymru Scout`, `Censys` | C2 / NetFlow / APT |
 | `astrolabe-2025-001` | [Scattered Spider — Troy Hunt AiTM Phish](dossiers/2025-scattered-spider-validin.md) | Kenneth Kinion | 2025-03-28 | `Validin` | AiTM / Phishing |
 | `astrolabe-evergreen-001` | [Evergreen Pivoting Classics (pDNS & C2)](dossiers/evergreen-pivoting-classics.md) | Matthew, J. Fernandez, `drb_ra` | Evergreen | `Validin`, `Censys`, `urlscan.io` | Crimeware / C2 / AiTM |
 
