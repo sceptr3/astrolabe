@@ -1,0 +1,32 @@
+title: GHOST STADIUM FIFA World Cup Phishing Kit
+target:
+  protocol: http
+detection:
+  selection_title:
+    http.title: 'FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets'
+  selection_body:
+    http.body|contains:
+      - '2026TOfficial'
+      - 'food &drinklounge'
+  selection_favicon:
+    http.favicon.hash_md5: '1ea068c804e8ba88b84f6e9598e3172d'
+  condition: selection_title or selection_body or selection_favicon
+identifies:
+  family: ghost-stadium
+  category: phishing
+  confidence: high
+references:
+  - https://www.validin.com/blog/ghost_stadium/
+tests:
+  - name: GHOST STADIUM ticket phishing landing page
+    response:
+      http.title: 'FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets'
+      http.body: '<html><head><title>FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets</title></head><body>FIFA World Cup 2026TOfficial Hospitality</body></html>'
+      http.favicon.hash_md5: '1ea068c804e8ba88b84f6e9598e3172d'
+    expect: match
+  - name: Benign official FIFA or unrelated page
+    response:
+      http.title: 'FIFA World Cup Official Site'
+      http.body: '<html><body>Official FIFA Hospitality Packages</body></html>'
+      http.favicon.hash_md5: 'd41d8cd98f00b204e9800998ecf8427e'
+    expect: no_match

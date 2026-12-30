@@ -60,6 +60,10 @@ host.services: (port: 4443 and cert.parsed.issuer.organization: "ligolo")
 host.services.port: 8084
 host.services: (port: 8443 and web.endpoints.http.response.title: "FortiGate")
 
+# --- [2026 CenQL] GHOST STADIUM FIFA Phishing Kit Title, Body & Path (Elliot Roe & Sreekar Madabushi, Validin) ---
+host.services: (web.endpoints.http.response.title: "FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets" or web.endpoints.http.response.body: "2026TOfficial")
+web.endpoints.http.response.body: "food &drinklounge"
+
 
 # ==============================================================================
 # Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)
