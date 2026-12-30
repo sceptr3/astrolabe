@@ -46,3 +46,21 @@ Curated, repeatable multi-hop **Validin** workflows extracted from author-driven
    - Title + Header Hash conjunction: `My Drive - Google Drive` with header hash `e4c0a20a5e50632867cd` -> filter 26 active infrastructure nodes
    - Favicon MD5 Pivot: `c66f20f2e39eb2f6a0a4cdbe0d955e5f` -> isolate net-new domains (`fileshareapp[.]org`, `sharefolders[.]org`, `formshare[.]cloud`)
 
+---
+
+## Recipe 4: Lookalike Regex & Phishing Kit Response Path Pivots (Elliot Roe & Sreekar Madabushi, June 2026)
+
+**Reference:** [Offside and Online: GHOST STADIUM Phishing Targeting World Cup Fans](https://www.validin.com/blog/ghost_stadium/)
+
+1. **Seed & Lookalike Regex:**
+   - Execute lookalike regular expression against new domain registrations:
+     `^([a-z0-9-]+[.-])*f[i1l]fa([a-z0-9]+|-[a-z0-9-]+)?\.[a-z]{2,}$`
+   - Filter to recently active domains and review resolved hosting infrastructure.
+2. **Host Response & Path Pivoting:**
+   - In Validin Host History / Response logs, search for cloned path indicators:
+     `/en/tournaments/mens/worldcup/canadamexicousa2026` or `/en/tournaments/mens/worldcup/canadamexicousa2026.html`
+   - Search for kit title fingerprint: `"FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets"`
+3. **Clustering & Script Analysis:**
+   - Query response body for kit author artifact: `"2026TOfficial"` or untranslated comments (`<!-- 翻译说明： -->`)
+   - Pivot across shared hosting IPs and DNS SOA email contacts to map out operator kit distribution campaigns.
+

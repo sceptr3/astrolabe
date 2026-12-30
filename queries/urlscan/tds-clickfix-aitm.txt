@@ -26,3 +26,7 @@ filename:("2mg_pad.php" OR "gifshell.php" OR "2mg_mut.php")
 page.title:("MCH 管控平台" OR "财神iOS漏洞后台")
 filename:"track.js" AND domain:"1688360.cc"
 filename:"boot.js" AND domain:"5vobauua3ojpklx.icu"
+
+# --- GHOST STADIUM FIFA Phishing Kit & Hospitality Lures (Validin / June 2026) ---
+# Source: Elliot Roe, Sreekar Madabushi (https://www.validin.com/blog/ghost_stadium/)
+page.title:"FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets" OR page.url:"*canadamexicousa2026*"
