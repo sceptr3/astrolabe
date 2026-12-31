@@ -1,0 +1,15 @@
+# ==============================================================================
+# Astrolabe — VirusTotal Intelligence (VTI) Queries
+# Source: Claudio Bono, Simone Fasolis (SicuraNext, June 15, 2026 / Backfill)
+# Campaign: ErrTraffic v3 EtherHiding ClickFix → GULoader Intrusion
+# Reference: https://blog.sicuranext.com/one-paste-to-rule-them-all-inside-a-clickfix-etherhiding-guloader-intrusion/
+# ==============================================================================
+
+# Search for ClickFix-executed UNC rundll32 LOLBin commands with ordinal calls
+behaviour:"rundll32.exe \\\\*" AND behaviour:"*,#1"
+
+# Hunt for GULoader C2 hostname and associated payloads in the wild
+itw:"autum-path.vo8xalon.in.net"
+
+# Surface files and sandbox runs exhibiting EtherHiding BSC Testnet RPC queries and ClickFix clipboard manipulation
+tag:guloader AND (tag:clickfix OR tag:etherhiding)
