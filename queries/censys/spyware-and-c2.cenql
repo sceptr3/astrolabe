@@ -64,6 +64,11 @@ host.services: (port: 8443 and web.endpoints.http.response.title: "FortiGate")
 host.services: (web.endpoints.http.response.title: "FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets" or web.endpoints.http.response.body: "2026TOfficial")
 web.endpoints.http.response.body: "food &drinklounge"
 
+# --- [2026 CenQL] ErrTraffic v3 EtherHiding & ClickFix Web Injections (Claudio Bono & Simone Fasolis) ---
+web.endpoints.http.response.body: "bsc-testnet.drpc.org" and web.endpoints.http.response.body: "eth_call"
+web.endpoints.http.response.body: "data-seed-prebsc-1-s1.bnbchain.org"
+web.endpoints.http.response.body: "autum-path.vo8xalon.in.net"
+
 
 # ==============================================================================
 # Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)

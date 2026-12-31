@@ -30,3 +30,10 @@ filename:"boot.js" AND domain:"5vobauua3ojpklx.icu"
 # --- GHOST STADIUM FIFA Phishing Kit & Hospitality Lures (Validin / June 2026) ---
 # Source: Elliot Roe, Sreekar Madabushi (https://www.validin.com/blog/ghost_stadium/)
 page.title:"FIFA World Cup 2026™ Tickets | Host Cities, Dates, Teams, Tickets" OR page.url:"*canadamexicousa2026*"
+
+# --- ErrTraffic v3 EtherHiding BSC Testnet & GULoader Delivery (SicuraNext / June 2026) ---
+# Source: Claudio Bono, Simone Fasolis (https://blog.sicuranext.com/one-paste-to-rule-them-all-inside-a-clickfix-etherhiding-guloader-intrusion/)
+page.domain:"bsc-testnet.drpc.org" OR page.domain:"data-seed-prebsc-1-s1.bnbchain.org"
+page.raw:"bsc-testnet.drpc.org" AND page.raw:"eth_call"
+page.raw:"navigator.clipboard.writeText" AND page.raw:"rundll32.exe"
+

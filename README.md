@@ -43,6 +43,7 @@ astrolabe/
 | `astrolabe-2026-012` | [BianLian — Regex TLS Certificate & Empty Banner C2](dossiers/2026-bianlian-c2-tls-regex.md) | Matthew (Embee Research) | 2026-12-29 | `Censys`, `VirusTotal` | C2 / Loader / Ransomware |
 | `astrolabe-2026-013` | [Tracking C2 Infrastructure When Fingerprints Change](dossiers/2026-c2-tracking-changing-fingerprints.md) | Will Thomas | 2026-12-30 | `Team Cymru Scout`, `Censys` | C2 / NetFlow / APT |
 | `astrolabe-2026-014` | [GHOST STADIUM — Mass World Cup Phishing](dossiers/2026-ghost-stadium-fifa-phishing.md) | Elliot Roe, Sreekar Madabushi | 2026-12-31 | `Validin`, `Censys`, `urlscan.io`, `VirusTotal` | Phishing / AiTM / Lookalike |
+| `astrolabe-2026-015` | [ClickFix & EtherHiding — GULoader UNC Execution](dossiers/2026-clickfix-etherhiding-guloader.md) | Claudio Bono, Simone Fasolis | 2026-06-15 | `urlscan.io`, `Censys`, `VirusTotal` | ClickFix / Loader / C2 |
 | `astrolabe-2025-001` | [Scattered Spider — Troy Hunt AiTM Phish](dossiers/2025-scattered-spider-validin.md) | Kenneth Kinion | 2025-03-28 | `Validin` | AiTM / Phishing |
 | `astrolabe-evergreen-001` | [Evergreen Pivoting Classics (pDNS & C2)](dossiers/evergreen-pivoting-classics.md) | Matthew, J. Fernandez, `drb_ra` | Evergreen | `Validin`, `Censys`, `urlscan.io` | Crimeware / C2 / AiTM |
 
