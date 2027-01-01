@@ -69,6 +69,12 @@ web.endpoints.http.response.body: "bsc-testnet.drpc.org" and web.endpoints.http.
 web.endpoints.http.response.body: "data-seed-prebsc-1-s1.bnbchain.org"
 web.endpoints.http.response.body: "autum-path.vo8xalon.in.net"
 
+# --- [2026 CenQL] Operation Fashion Weak Lookalike Checkout & Skimmer Infrastructure (Claudio Bono, SicuraNext) ---
+web.endpoints.http.response.body: "Nexus Cart Bridge" or web.endpoints.http.response.body: "peng_queue"
+web.endpoints.http.response.body: "www.Woocommer" and web.endpoints.http.response.body: "Home › Payment"
+web.endpoints.http.response.body: "BiaoJiOk" and web.endpoints.http.response.body: "so_dui_shou"
+web.hostname: /^checkout\.[a-z0-9\-]+\.(shop|us|store|sale|it\.com)$/ and web.endpoints.http.response.body: "mode=cart"
+
 
 # ==============================================================================
 # Legacy Censys Search Baselines (Preserved Verbatim — Migrate to host.services.*)

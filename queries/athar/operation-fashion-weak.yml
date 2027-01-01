@@ -1,0 +1,29 @@
+title: Fashion Weak Fake E-Commerce Checkout & Skimmer Panel
+target:
+  protocol: http
+detection:
+  selection_bridge:
+    http.body|contains:
+      - 'Nexus Cart Bridge'
+      - 'mode=cart'
+  selection_gateway:
+    http.body|contains:
+      - 'www.Woocommer'
+      - 'Home › Payment'
+      - 'peng_queue'
+  condition: selection_bridge or selection_gateway
+identifies:
+  family: fashion-weak-checkout
+  category: phishing
+  confidence: high
+references:
+  - https://blog.sicuranext.com/operation-fashion-weak/
+tests:
+  - name: Deployed Fashion Weak checkout page
+    response:
+      http.body: '<nav class="breadcrumb">Home › Payment</nav><form action="https://checkout.brand-lookalike.shop/?mode=cart&cart=[{%22title%22:%22Serum%22,%22price%22:19,%22quantity%22:1}]"><!-- Plugin Name: Woo commerce, Plugin URI: https://www.Woocommer.com/ --><input name="credit_card_pay">'
+    expect: match
+  - name: Standard legitimate WooCommerce checkout
+    response:
+      http.body: '<nav class="woocommerce-breadcrumb"><a href="https://example.com">Home</a> / Checkout</nav><div class="woocommerce">Checkout Form</div>'
+    expect: no_match
